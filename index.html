@@ -945,18 +945,20 @@ function publicHolidays(y){
   const easter=easterSunday(y);
   const off=n=>{const d=new Date(easter);d.setDate(d.getDate()+n);return fmt(d);};
   const bb=new Date(y,10,22);while(bb.getDay()!==3)bb.setDate(bb.getDate()-1);   // Repentance Day: Wednesday before 23 Nov
-  return [
-    [`${y}-01-01`,"New Year's Day"],
-    [off(-2),'Good Friday'],
-    [off(1),'Easter Monday'],
-    [`${y}-05-01`,'Labour Day'],
-    [off(39),'Ascension Day'],
-    [off(50),'Whit Monday'],
-    [`${y}-10-03`,'German Unity Day'],
-    [`${y}-10-31`,'Reformation Day'],
-    [fmt(bb),'Repentance Day'],
-    [`${y}-12-25`,'Christmas Day'],
-    [`${y}-12-26`,'Boxing Day']
+   return [
+    [`${y}-01-01`,'Neujahr'],
+    [off(-2),'Karfreitag'],
+    [off(1),'Ostermontag'],
+    [`${y}-05-01`,'Tag der Arbeit'],
+    [off(39),'Christi Himmelfahrt'],
+    [off(50),'Pfingstmontag'],
+    [`${y}-10-03`,'Tag der Deutschen Einheit'],
+    [`${y}-10-31`,'Reformationstag'],
+    [fmt(bb),'Buß- und Bettag'],
+    [`${y}-12-24`,'Heiligabend'],
+    [`${y}-12-25`,'1. Weihnachtstag'],
+    [`${y}-12-26`,'2. Weihnachtstag'],
+    [`${y}-12-31`,'Silvester']
   ];
 }
 function withHolidays(evs){
